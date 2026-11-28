@@ -18,5 +18,6 @@ div(ld-scope)
     plug(name="foot")
       .m-edit.notes(ld="display",data-display="block")
         .mf-note.text-sm.note.cps-hover-host(ld-each="note")
-          span.editable(ld="text")
-          i.i-close.ml-2.cps-hover-reveal.cps-remove(ld="remove")
+          //- 用專屬名稱: 子 widget 的 ldview 晚於 common 建立, 會掃到已渲染的 note, 同名 handler ( 如 agreement 的 text ) 會蓋掉內容
+          span.editable(ld="note-text")
+          i.i-close.ml-2.cps-hover-reveal.cps-remove(ld="note-remove")

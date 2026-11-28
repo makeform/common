@@ -120,11 +120,11 @@ mod = ({root, ctx, data, parent, t, manager, i18n, host}, submod) ->
               if Array.isArray(notes) => notes else if notes => [notes] else []
             key: -> it.key or it
             view:
-              handler: text: hitf.render obj: ({ctx}) -> ctx.label or ctx
+              handler: "note-text": hitf.render obj: ({ctx}) -> ctx.label or ctx
               action: click:
                 # init: always return {} for editing. otherwise return original ctx.label
-                text: hitf.edit path: \label, from-ctx: true
-                remove: ({node, ctx, views}) ~>
+                "note-text": hitf.edit path: \label, from-ctx: true
+                "note-remove": ({node, ctx, views}) ~>
                   cfg = hitf.get!{}config
                   cfg.note = cfg.[]note.filter -> it.key != ctx.key
                   hitf.set!
