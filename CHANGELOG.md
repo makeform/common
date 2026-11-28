@@ -1,5 +1,10 @@
 # Change Logs
 
+## v3.2.4
+
+ - move `@plotdb/srcbuild` to devDependencies
+
+
 ## v3.2.3
 
  - rename note ld selectors to `note-text` / `note-remove`. child widgets build their ldview after common renders notes, so a same-named handler ( e.g., `text` in `@makeform/agreement` ) used to overwrite note content
